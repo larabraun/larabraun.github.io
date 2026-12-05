@@ -1,7 +1,7 @@
 ---
 // Hand-sketched wool lamps standing in a U around the pull cord. Each lamp is its own pair of images, unlit and
 // lit: on load they rise (pendants drop) and fade in one after another, and in dark mode (when the cord is pulled) the lit image
-// flickers on over the unlit one. Only opacity and transform animate, so it all stays on the compositor.
+// flickers on over the unlit one. The visible lit images are prepared before the first pull.
 // Phones and tablets get a tight U; desktops a row spanning the page.
 // Regenerate the lamps with: node scripts/hero-lamps.mjs
 import type { ImageMetadata } from "astro";
@@ -82,7 +82,7 @@ const sets = [
     }
   }
 
-  /* Off: the lit image is hidden. On: it flickers up over the unlit lamp, each lamp at its own moment. */
+  /* The lamps flicker together, avoiding a long stagger of overlapping animations. */
   .lamps .lit {
     opacity: 0;
     transition: opacity 0.35s ease-out;
@@ -90,7 +90,6 @@ const sets = [
   .dark .lamps .lit {
     opacity: 1;
     animation: lamp-on 0.9s ease-out both;
-    animation-delay: calc(var(--i) * 0.12s);
   }
   @keyframes lamp-on {
     0% {
@@ -117,3 +116,23 @@ const sets = [
     }
   }
 </style>
+
+<script>
+  const lamps = document.querySelectorAll<HTMLImageElement>(".lamps .lit");
+  const wide = matchMedia("(min-width: 64rem)");
+  const prepared = new WeakSet<HTMLImageElement>();
+  const prepareVisibleLamps = () => {
+    const active = wide.matches ? ".lamps-wide" : ".lamps-phone";
+    lamps.forEach((lamp) => {
+      if (!lamp.closest(active) || prepared.has(lamp)) return;
+      prepared.add(lamp);
+      lamp.loading = "eager";
+      lamp.decode().catch((error: unknown) => {
+        prepared.delete(lamp);
+        console.warn("Could not prepare a lit lamp image:", lamp.currentSrc || lamp.src, error);
+      });
+    });
+  };
+  prepareVisibleLamps();
+  wide.addEventListener("change", prepareVisibleLamps);
+</script>

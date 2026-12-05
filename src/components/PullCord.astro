@@ -74,14 +74,14 @@ const ballScale = s.ballRadius / 13;
   <div
     data-baa
     aria-hidden="true"
-    class="pointer-events-none absolute top-0 left-0 z-10 origin-bottom-left -translate-y-full scale-50 opacity-0 transition-[scale,opacity] duration-300 ease-out data-[show]:scale-100 data-[show]:opacity-100"
+    class="baa-bubble pointer-events-none absolute top-0 left-0 z-10"
   >
-    <div
-      class="relative rounded-full border border-wool-300 bg-wool-50 px-5 pt-1 pb-2 font-script text-3xl leading-none whitespace-nowrap text-wool-900 shadow-sm dark:border-wool-700 dark:bg-wool-900 dark:text-wool-100"
-    >
-      bääääh
-      <span class="absolute -left-1 -bottom-2.5 size-3 rounded-full border border-wool-300 bg-wool-50 dark:border-wool-700 dark:bg-wool-900"></span>
-      <span class="absolute -left-3 -bottom-5 size-1.5 rounded-full border border-wool-300 bg-wool-50 dark:border-wool-700 dark:bg-wool-900"></span>
+    <div class="baa-art">
+      <svg class="baa-outline" viewBox="0 0 190 100" aria-hidden="true">
+        <path class="baa-shape" d="M 34,10 C 53,12 72,9 94,10 C 116,10 140,10 158,13 C 173,15 178,22 178,34 C 179,45 177,55 178,65 C 178,77 171,83 159,84 C 137,85 111,82 89,83 C 65,83 48,81 35,81 L 0,90 L 17,80 C 10,77 8,71 8,60 L 8,33 C 8,17 17,8 34,10 Z" />
+        <path class="baa-sketch" d="M 13,34 C 12,44 12,53 13,61 M 34,13 C 51,15 67,13 79,13 M 114,85 C 133,87 150,86 160,87" />
+      </svg>
+      <div class="baa-letters"><span>b</span><span>ä</span><span>ä</span><span>ä</span><span>ä</span><span>h</span></div>
     </div>
   </div>
   <button
@@ -95,6 +95,65 @@ const ballScale = s.ballRadius / 13;
   >
   </button>
 </div>
+
+<style>
+  @font-face {
+    font-family: "Comic Neue";
+    src: url("../assets/fonts/comic-neue-bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+  }
+  .baa-bubble { width: 68px; height: 36px; }
+  .baa-art { position: absolute; inset: 0; opacity: 0; transform-origin: 0% 90%; }
+  .baa-outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .baa-shape { fill: #faf8f4; stroke: #6b625d; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .baa-sketch { fill: none; stroke: #80766f; stroke-width: .8; stroke-linecap: round; opacity: .45; }
+  :global(.dark) .baa-shape { fill: #332824; stroke: #c9a582; }
+  :global(.dark) .baa-sketch { stroke: #c9a582; }
+  .baa-letters { position: absolute; left: 10%; top: 11%; width: 78%; height: 72%; display: flex; align-items: center; justify-content: center; white-space: nowrap; color: #30221d; font: 700 15px "Comic Neue", sans-serif; letter-spacing: -.038em; }
+  :global(.dark) .baa-letters { color: #faf8f4; }
+  .baa-letters span { display: inline-block; }
+  .baa-letters span:nth-child(1) { --tilt: -5deg; --offset: 1px; --speed: 112ms; --delay: -45ms; }
+  .baa-letters span:nth-child(2) { --tilt: 3deg; --offset: -1px; --speed: 102ms; --delay: -80ms; }
+  .baa-letters span:nth-child(3) { --tilt: -4deg; --offset: 1px; --speed: 120ms; --delay: -50ms; }
+  .baa-letters span:nth-child(4) { --tilt: 3deg; --offset: -1px; --speed: 107ms; --delay: -90ms; }
+  .baa-letters span:nth-child(5) { --tilt: -3deg; --offset: 1px; --speed: 116ms; --delay: -20ms; }
+  .baa-letters span:nth-child(6) { --tilt: 4deg; --offset: 0px; --speed: 104ms; --delay: -65ms; }
+  .baa-bubble[data-show] .baa-art { opacity: 1; }
+  .baa-bubble[data-exit] .baa-art { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .baa-bubble[data-show] .baa-art { animation: baa-enter 720ms ease-in-out both; }
+    .baa-bubble[data-exit] .baa-art { animation: baa-exit 400ms ease-in-out both; }
+    .baa-bubble[data-show] .baa-letters span { animation: baa-letter var(--speed) ease-in-out var(--delay) infinite alternate; }
+    .baa-bubble[data-show] .baa-outline path { transform-origin: center; animation: baa-outline-wiggle 130ms ease-in-out infinite alternate; }
+    .baa-bubble[data-show] .baa-sketch { animation-duration: 115ms; animation-delay: -45ms; }
+    [data-pull-cord] :global(.sheep-eyes.is-blinking) { transform-box: fill-box; transform-origin: center; animation: baa-blink 460ms ease-in-out; }
+  }
+  @keyframes baa-enter {
+    0% { opacity: 0; transform: scale(.05, .06) skew(-12deg, 4deg); }
+    22% { opacity: 1; transform: scale(.42, .22) skew(-12deg, 3deg); }
+    50% { transform: scale(.83, 1.12) skew(5deg, -2deg); }
+    72% { transform: scale(1.06, .94) skew(-2deg, 1deg); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes baa-exit {
+    0% { opacity: 1; transform: scale(1); }
+    35% { opacity: 1; transform: scale(1.035, .95) skew(-3deg, 1deg); }
+    100% { opacity: 0; transform: scale(.08, .05) skew(-12deg, 4deg); }
+  }
+  @keyframes baa-letter {
+    from { transform: translate(-.3px, calc(var(--offset) * .4 - .6px)) rotate(calc(var(--tilt) - 3deg)) scale(.94, 1.06); -webkit-text-stroke: 0 currentColor; }
+    to { transform: translate(.3px, calc(var(--offset) * .4 + .6px)) rotate(calc(var(--tilt) + 3deg)) scale(1.06, .94); -webkit-text-stroke: .25px currentColor; }
+  }
+  @keyframes baa-outline-wiggle {
+    from { transform: translate(-.15px, -.18px) scale(.996, 1.006) rotate(-.25deg); }
+    to { transform: translate(.15px, .18px) scale(1.004, .994) rotate(.25deg); }
+  }
+  @keyframes baa-blink {
+    0%, 24%, 48%, 72%, 100% { transform: scaleY(1); }
+    12%, 60% { transform: scaleY(.08); }
+  }
+</style>
 
 <script>
   import { Rope } from "../scripts/rope";
@@ -148,11 +207,13 @@ const ballScale = s.ballRadius / 13;
       handle.title = dark ? "Pull for light mode" : "Pull for dark mode";
     };
 
+    let themeFadeTimer = 0;
     const toggleTheme = () => {
       const dark = !isDark();
       if (!reduceMotion.matches) {
         html.classList.add("theme-fade");
-        window.setTimeout(() => html.classList.remove("theme-fade"), 450);
+        window.clearTimeout(themeFadeTimer);
+        themeFadeTimer = window.setTimeout(() => html.classList.remove("theme-fade"), 450);
       }
       // Not remembered: every page load starts with the lights off.
       html.classList.toggle("dark", dark);
@@ -213,10 +274,11 @@ const ballScale = s.ballRadius / 13;
       }
       // Pulled all the way out, the sheep paddles its legs as if trying to reach the ground. It eases in and out
       // over a few frames, on top of the swinging above.
-      const paddling = rope.isDragging && !reduceMotion.matches && rope.stretch >= s.paddleAt * s.maxStretch;
+      const pulledPaddling = rope.isDragging && rope.stretch >= s.paddleAt * s.maxStretch;
+      const paddling = !reduceMotion.matches && (pulledPaddling || sheep?.hasAttribute("data-baa"));
       paddle += ((paddling ? 1 : 0) - paddle) * 0.12;
       if (paddle < 0.002 && !paddling) paddle = paddleCycle = 0;
-      else paddleCycle = (paddleCycle + (s.paddleSpeed * STEP_MS) / 1000) % 1;
+      else paddleCycle = (paddleCycle + ((pulledPaddling ? s.paddleSpeed : 4) * STEP_MS) / 1000) % 1;
     };
     let paddle = 0;
     let paddleCycle = 0;
@@ -242,8 +304,20 @@ const ballScale = s.ballRadius / 13;
       });
     };
 
-    // The sheep lifts its head and baas; a thought bubble floats next to its head for 2s.
+    // The sheep lifts its head and baas; the bubble follows its head as the cord swings.
     const sheep = ballEl.querySelector<SVGGElement>("[data-sheep]");
+    const eyes = sheep?.querySelector<SVGGElement>(".sheep-eyes");
+    const scheduleBlink = () => {
+      window.setTimeout(() => {
+        if (!reduceMotion.matches && !document.hidden) eyes?.classList.add("is-blinking");
+        scheduleBlink();
+      }, 5000 + Math.random() * 5000);
+    };
+    if (eyes) {
+      eyes.addEventListener("animationend", () => eyes.classList.remove("is-blinking"));
+      reduceMotion.addEventListener("change", () => eyes.classList.remove("is-blinking"));
+      scheduleBlink();
+    }
     const bubble = root.querySelector<HTMLElement>("[data-baa]");
     const placeBubble = () => {
       if (!bubble) return;
@@ -254,18 +328,26 @@ const ballScale = s.ballRadius / 13;
       const ly = 1.9 * k;
       const headX = ballX + lx * Math.cos(a) - ly * Math.sin(a);
       const headY = ballY + lx * Math.sin(a) + ly * Math.cos(a);
-      bubble.style.left = `${(headX + 16).toFixed(1)}px`;
-      bubble.style.top = `${(headY - 30).toFixed(1)}px`;
+      bubble.style.left = `${(headX + 5 * k).toFixed(1)}px`;
+      bubble.style.top = `${(headY - 38 * k).toFixed(1)}px`;
     };
     let baaHide = 0;
+    let baaExit = 0;
     const baa = () => {
       sheep?.toggleAttribute("data-baa", true);
       placeBubble();
+      bubble?.removeAttribute("data-exit");
       bubble?.toggleAttribute("data-show", true);
       clearTimeout(baaHide);
+      clearTimeout(baaExit);
+      if (!reduceMotion.matches) wake();
       baaHide = window.setTimeout(() => {
         sheep?.removeAttribute("data-baa");
         bubble?.removeAttribute("data-show");
+        if (!reduceMotion.matches) {
+          bubble?.toggleAttribute("data-exit", true);
+          baaExit = window.setTimeout(() => bubble?.removeAttribute("data-exit"), 400);
+        }
       }, 2000);
     };
     // First baa 4.4s after the intro swing begins (the intro starts as soon as this script runs, on every load).

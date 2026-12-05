@@ -65,17 +65,18 @@
     overflow: hidden;
   }
 
-  /* Applied briefly by the pull cord so the theme swap fades instead of flashing. */
-  html.theme-fade,
-  html.theme-fade *,
-  html.theme-fade *::before,
-  html.theme-fade *::after {
-    transition:
-      background-color 400ms ease,
-      border-color 400ms ease,
-      color 400ms ease,
-      fill 400ms ease,
-      stroke 400ms ease !important;
+  /* Fade the page backdrop without animating every element on the page. */
+  html.theme-fade body {
+    transition: background-color 400ms ease, color 400ms ease;
+  }
+
+  html.theme-fade [data-site-header] {
+    transition: transform 300ms ease, background-color 400ms ease, border-color 400ms ease;
+  }
+
+  html.theme-fade [data-site-header] a,
+  html.theme-fade [data-site-header] button {
+    transition: color 400ms ease, background-color 400ms ease;
   }
 
   @media (prefers-reduced-motion: reduce) {
