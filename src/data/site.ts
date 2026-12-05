@@ -7,7 +7,7 @@ const assets = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-const image = (path: string): ImageMetadata => {
+export const image = (path: string): ImageMetadata => {
   const assetPath = path.replace(/^\/src\/assets\//, "../assets/");
   const asset = assets[assetPath];
   if (!asset) throw new Error(`Image not found in src/assets: ${path}`);

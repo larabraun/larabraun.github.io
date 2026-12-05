@@ -51,6 +51,51 @@
     );
   }
 
+  function ExhibitionsPreview(props) {
+    const data = props.entry.get("data");
+    const exhibitions = data.get("exhibitions");
+    const today = new Date().toISOString().slice(0, 10);
+    return h("main", { className: "preview-page" },
+      h("h1", null, data.get("heading")),
+      h("div", { className: "exhibition-list" },
+        exhibitions && exhibitions.map(function (item, index) {
+          return h("article", { key: index, className: item.get("end") < today ? "exhibition past" : "exhibition" },
+            h("h2", null, item.get("title")),
+            h("p", null, item.get("venue"), " · ", item.get("start"), " – ", item.get("end"))
+          );
+        }).toArray()
+      )
+    );
+  }
+
+  function StorePreview(props) {
+    const data = props.entry.get("data");
+    const price = new Intl.NumberFormat("sv-SE");
+    function section(key, heading, intro) {
+      const items = data.get(key);
+      return h("section", { className: "store-section" },
+        h("h2", null, heading),
+        intro && h("p", { className: "store-intro" }, intro),
+        h("div", { className: "store-grid" }, items && items.map(function (item, index) {
+          const asset = item.get("image") && props.getAsset(item.get("image"));
+          return h("article", { className: "store-item", key: index },
+            asset ? h("img", { src: asset.toString(), alt: item.get("alt") || "" }) : h("div", { className: "image-placeholder" }, "Choose an image"),
+            h("h3", null, item.get("title") || "Untitled product"),
+            h("p", null, item.get("detail")),
+            h("p", null, item.get("sold") ? "Sold · " : "", price.format(item.get("price") || 0), " kr")
+          );
+        }).toArray())
+      );
+    }
+    return h("main", { className: "preview-page" },
+      h("h1", null, data.get("heading")),
+      section("lamps", data.get("lampsHeading")),
+      section("originals", data.get("originalsHeading"), data.get("originalsIntro"))
+    );
+  }
+
   window.CMS.registerPreviewStyle("/admin/preview.css");
   window.CMS.registerPreviewTemplate("projects", ProjectsPreview);
+  window.CMS.registerPreviewTemplate("exhibitions", ExhibitionsPreview);
+  window.CMS.registerPreviewTemplate("shop", StorePreview);
 })();

@@ -23,11 +23,15 @@ editor account, which can be used on multiple devices.
 
 ## Editing
 
-Profile details and selected works, including photos, are editable in the admin. Saving
+Profile details, selected works, exhibitions and store items are editable in the admin. Saving
 changes commits them directly to `master` and starts a GitHub Pages build; the public site
 changes after that build succeeds. In Selected works, drag the handle beside a collapsed
-project to change its order. The preview shows unsaved changes to this section; it is an
-approximation of the site, not a fully interactive copy.
+project to change its order. Previews for selected works, exhibitions and the store show
+unsaved changes; they approximate the site and are not fully interactive copies.
+Exhibitions and store items can also be added, removed and reordered. Each product needs a
+unique ID across both store lists; keep it unchanged after publishing so existing links and
+cart entries continue to work. A duplicate or invalid ID prevents the website build.
+Changing store content does not enable checkout or payment.
 Use JPG, PNG, or WebP images. New images are resized in the browser to 2800 pixels wide,
 keeping their proportions, and converted to WebP at quality 90 before upload. This does not change the
 original on your device. The uploaded images are stored in the repository and publicly

@@ -14,6 +14,7 @@ export default function adminMedia() {
         await mkdir(output, { recursive: true });
         await Promise.all([
           cp(path.join(assets, "projects"), path.join(output, "projects"), { recursive: true }),
+          cp(path.join(assets, "shop"), path.join(output, "shop"), { recursive: true }),
           cp(path.join(assets, "uploads"), path.join(output, "uploads"), { recursive: true }),
           cp(path.join(assets, "portrait.png"), path.join(output, "portrait.png")),
           cp(path.join(assets, "fonts", "sacramento.woff2"), path.join(fileURLToPath(dir), "admin", "sacramento.woff2")),

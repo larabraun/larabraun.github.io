@@ -21,6 +21,20 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 .project dd { margin: 0 0 .125rem; }
 .project p { margin: 0; color: #6e6663; font-size: .875rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.preview-page { min-height: 100vh; padding: 4rem 1.25rem; background: #faf8f4; }
+.preview-page h1 { margin: 0; font-size: 1.875rem; text-transform: uppercase; letter-spacing: .025em; }
+.exhibition-list { margin-top: 2.5rem; border-top: 1px solid #e7e1d6; }
+.exhibition { padding: 1.25rem 0; border-bottom: 1px solid #e7e1d6; }
+.exhibition h2 { margin: 0; font-size: 1.125rem; }
+.exhibition p { margin: .25rem 0 0; color: #6e6663; font-size: .875rem; }
+.exhibition.past { color: #6e6663; text-decoration: line-through; }
+.store-section { margin-top: 2.5rem; }
+.store-section h2 { margin: 0; color: #6e6663; font-size: .875rem; text-transform: uppercase; }
+.store-intro { margin: .25rem 0 0; color: #6e6663; font-size: .875rem; }
+.store-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1rem; margin-top: 1rem; }
+.store-item img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.store-item h3 { margin: .75rem 0 0; font-size: .875rem; text-transform: uppercase; }
+.store-item p { margin: .25rem 0 0; color: #6e6663; font-size: .75rem; }
 @media (min-width: 768px) {
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-wide { grid-column: span 2; }

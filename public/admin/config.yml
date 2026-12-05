@@ -87,3 +87,76 @@ collections:
                   - { name: label, label: Label, widget: string }
                   - { name: value, label: Value, widget: string }
               - { name: href, label: Link, widget: string, required: false }
+      - name: exhibitions
+        label: Exhibitions
+        file: src/data/exhibitions.json
+        editor:
+          preview: true
+        fields:
+          - { name: heading, label: Section heading, widget: string }
+          - name: exhibitions
+            label: Exhibitions
+            label_singular: Exhibition
+            widget: list
+            collapsed: true
+            hint: Drag exhibitions into your preferred order.
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: venue, label: Venue, widget: string }
+              - { name: start, label: Start date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+              - { name: end, label: End date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+              - { name: href, label: Exhibition link, widget: string, required: false }
+      - name: shop
+        label: Store
+        file: src/data/shop.json
+        editor:
+          preview: true
+        fields:
+          - { name: heading, label: Store heading, widget: string }
+          - { name: lampsHeading, label: Lamps heading, widget: string }
+          - { name: originalsHeading, label: Original works heading, widget: string }
+          - { name: originalsIntro, label: Original works introduction, widget: text }
+          - name: lamps
+            label: Lamps
+            label_singular: Lamp
+            widget: list
+            collapsed: true
+            hint: Drag items to change their order. Checkout is not connected.
+            summary: "{{fields.title}}"
+            fields: &product_fields
+              - name: id
+                label: Product ID
+                widget: string
+                hint: Use a unique lowercase ID with hyphens, such as wool-lamp. Keep it unchanged after publishing.
+                pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers and single hyphens.']
+              - { name: title, label: Title, widget: string }
+              - { name: price, label: Price in SEK, widget: number, value_type: int, min: 0 }
+              - { name: detail, label: Short details, widget: string }
+              - { name: description, label: Description, widget: text }
+              - name: image
+                label: Main image
+                widget: image
+                choose_url: false
+                pattern: ['\.[jJ][pP][eE]?[gG]$|\.[pP][nN][gG]$|\.[wW][eE][bB][pP]$', 'Select a JPG, JPEG, PNG or WebP image.']
+              - { name: alt, label: Main image description, widget: string }
+              - name: gallery
+                label: Additional images
+                widget: list
+                required: false
+                fields:
+                  - name: image
+                    label: Image
+                    widget: image
+                    choose_url: false
+                    pattern: ['\.[jJ][pP][eE]?[gG]$|\.[pP][nN][gG]$|\.[wW][eE][bB][pP]$', 'Select a JPG, JPEG, PNG or WebP image.']
+                  - { name: alt, label: Image description, widget: string }
+              - { name: sold, label: Sold, widget: boolean, default: false, required: false }
+          - name: originals
+            label: Original works
+            label_singular: Original work
+            widget: list
+            collapsed: true
+            hint: Drag items to change their order. Original works are one of a kind.
+            summary: "{{fields.title}}"
+            fields: *product_fields

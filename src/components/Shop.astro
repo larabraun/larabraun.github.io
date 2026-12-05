@@ -1,21 +1,21 @@
 ---
 import ShopItem from "./ShopItem.astro";
-import { lamps, originals } from "../data/shop";
+import { lamps, originals, shopText } from "../data/shop";
 ---
 
 <section id="shop" aria-labelledby="shop-heading" class="py-12 sm:py-20">
   <div class="mx-auto max-w-5xl px-5">
-    <h1 id="shop-heading" class="text-3xl font-bold tracking-wide uppercase">Shop</h1>
+    <h1 id="shop-heading" class="text-3xl font-bold tracking-wide uppercase">{shopText.heading}</h1>
 
-    <h3 id="shop-lamps" class="mt-10 scroll-mt-24 text-sm font-semibold tracking-wide text-wool-600 uppercase dark:text-wool-400">Lamps</h3>
+    <h3 id="shop-lamps" class="mt-10 scroll-mt-24 text-sm font-semibold tracking-wide text-wool-600 uppercase dark:text-wool-400">{shopText.lampsHeading}</h3>
     <ul aria-labelledby="shop-lamps" class="mt-4 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-3">
       {lamps.map((product) => <ShopItem product={product} />)}
     </ul>
 
     <h3 id="shop-originals" class="mt-20 scroll-mt-24 text-sm font-semibold tracking-wide text-wool-600 uppercase dark:text-wool-400">
-      Original works
+      {shopText.originalsHeading}
     </h3>
-    <p class="mt-1 text-sm text-wool-600 dark:text-wool-400">One of a kind. Each piece can only be bought once.</p>
+    <p class="mt-1 text-sm text-wool-600 dark:text-wool-400">{shopText.originalsIntro}</p>
     <ul aria-labelledby="shop-originals" class="mt-4 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-3">
       {originals.map((product) => <ShopItem product={product} />)}
     </ul>

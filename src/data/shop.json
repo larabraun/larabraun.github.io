@@ -1,0 +1,185 @@
+{
+  "heading": "Shop",
+  "lampsHeading": "Lamps",
+  "originalsHeading": "Original works",
+  "originalsIntro": "One of a kind. Each piece can only be bought once.",
+  "lamps": [
+    {
+      "id": "lamp-1",
+      "title": "Lamp 1",
+      "price": 2400,
+      "detail": "Felted dome pendant · Ø 45 cm",
+      "image": "/src/assets/shop/lamp-1.png",
+      "alt": "Ecru felted dome pendant lamp glowing warmly",
+      "description": "A wide dome of hand-felted ecru wool. The felt is thick enough to soften the bulb into an even, warm glow, and thin enough at the edge to let a brighter ring of light through.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/lamp-1-detail-1.png",
+          "alt": "Lamp 1, closer"
+        },
+        {
+          "image": "/src/assets/shop/lamp-1-detail-2.png",
+          "alt": "Lamp 1, close-up of the wool"
+        }
+      ]
+    },
+    {
+      "id": "lamp-2",
+      "title": "Lamp 2",
+      "price": 1900,
+      "detail": "Striped wool drum pendant · Ø 30 cm",
+      "image": "/src/assets/shop/lamp-2.png",
+      "alt": "Pale brown drum pendant lamp with darker stripes",
+      "description": "A drum of pale brown wool with darker stripes laid in during felting, so the stripes are part of the shade rather than painted on. Lit, the stripes show up as soft bands of shadow.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/lamp-2-detail-1.png",
+          "alt": "Lamp 2, closer"
+        },
+        {
+          "image": "/src/assets/shop/lamp-2-detail-2.png",
+          "alt": "Lamp 2, close-up of the wool"
+        }
+      ]
+    },
+    {
+      "id": "lamp-3",
+      "title": "Lamp 3",
+      "price": 2100,
+      "detail": "Grey felt cone pendant · Ø 50 cm",
+      "image": "/src/assets/shop/lamp-3.png",
+      "alt": "Grey cone-shaped felt pendant lamp",
+      "description": "A tall cone of grey felt that sends most of its light straight down, good above a dining table. The outside keeps the slightly uneven surface of wool felted by hand.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/lamp-3-detail-1.png",
+          "alt": "Lamp 3, closer"
+        },
+        {
+          "image": "/src/assets/shop/lamp-3-detail-2.png",
+          "alt": "Lamp 3, close-up of the wool"
+        }
+      ]
+    },
+    {
+      "id": "lamp-4",
+      "title": "Lamp 4",
+      "price": 3200,
+      "detail": "Wool bobble globe · Ø 42 cm",
+      "image": "/src/assets/shop/lamp-4.png",
+      "alt": "Round ecru globe lamp covered in small felted bobbles",
+      "description": "A globe covered in small felted bobbles, each one rolled by hand. When it is on, every bobble catches the light differently and the whole lamp looks like a soft cloud.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/lamp-4-detail-1.png",
+          "alt": "Lamp 4, closer"
+        },
+        {
+          "image": "/src/assets/shop/lamp-4-detail-2.png",
+          "alt": "Lamp 4, close-up of the wool"
+        }
+      ]
+    },
+    {
+      "id": "lamp-5",
+      "title": "Lamp 5",
+      "price": 2800,
+      "detail": "Bell pendant, brown trim · Ø 44 cm",
+      "image": "/src/assets/shop/lamp-5.png",
+      "alt": "Bell-shaped pale brown pendant lamp with a dark brown rim",
+      "description": "A bell-shaped pendant in pale brown wool, finished with a darker brown rim. The rim keeps the opening crisp and frames the light falling below it.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/lamp-5-detail-1.png",
+          "alt": "Lamp 5, closer"
+        },
+        {
+          "image": "/src/assets/shop/lamp-5-detail-2.png",
+          "alt": "Lamp 5, close-up of the wool"
+        }
+      ]
+    },
+    {
+      "id": "lamp-6",
+      "title": "Lamp 6",
+      "price": 3600,
+      "detail": "Floor lamp, felted shade · 160 cm",
+      "image": "/src/assets/shop/lamp-6.png",
+      "alt": "Floor lamp with an ecru felted shade on a dark stand",
+      "description": "A floor lamp with a felted ecru shade on a dark stand. The shade sits at reading height and gives a calm, diffused light to a corner or next to a chair.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/lamp-6-detail-1.png",
+          "alt": "Lamp 6, closer"
+        },
+        {
+          "image": "/src/assets/shop/lamp-6-detail-2.png",
+          "alt": "Lamp 6, close-up of the wool"
+        }
+      ]
+    }
+  ],
+  "originals": [
+    {
+      "id": "original-1",
+      "title": "Original 1",
+      "price": 12000,
+      "detail": "Wool on linen · 60 × 80 cm",
+      "image": "/src/assets/shop/original-1.png",
+      "alt": "Framed wool piece with a brown circle on ecru",
+      "original": true,
+      "description": "A brown wool circle worked into ecru linen. The wool sits slightly raised from the linen, so the piece changes with the light in the room through the day.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/original-1-detail-1.png",
+          "alt": "Original 1, closer"
+        },
+        {
+          "image": "/src/assets/shop/original-1-detail-2.png",
+          "alt": "Original 1, close-up of the wool"
+        }
+      ]
+    },
+    {
+      "id": "original-2",
+      "title": "Original 2",
+      "price": 9500,
+      "detail": "Woven wool · 50 × 75 cm",
+      "image": "/src/assets/shop/original-2.png",
+      "alt": "Woven piece with horizontal bands of cream, grey and brown",
+      "original": true,
+      "description": "Bands of cream, grey and brown wool woven on the loom. The colours are undyed wool from different sheep, so every band has its own natural tone.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/original-2-detail-1.png",
+          "alt": "Original 2, closer"
+        },
+        {
+          "image": "/src/assets/shop/original-2-detail-2.png",
+          "alt": "Original 2, close-up of the wool"
+        }
+      ]
+    },
+    {
+      "id": "original-3",
+      "title": "Original 3",
+      "price": 14500,
+      "detail": "Needle-felted wool · 70 × 90 cm",
+      "image": "/src/assets/shop/original-3.png",
+      "alt": "Felted landscape with grey hills and a pale brown sun",
+      "original": true,
+      "sold": true,
+      "description": "A felted landscape: grey hills under a pale brown sun, built up layer by layer with a felting needle until the colours blend into each other.",
+      "gallery": [
+        {
+          "image": "/src/assets/shop/original-3-detail-1.png",
+          "alt": "Original 3, closer"
+        },
+        {
+          "image": "/src/assets/shop/original-3-detail-2.png",
+          "alt": "Original 3, close-up of the wool"
+        }
+      ]
+    }
+  ]
+}
