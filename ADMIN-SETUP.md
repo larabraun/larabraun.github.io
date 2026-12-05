@@ -26,8 +26,10 @@ editor account, which can be used on multiple devices.
 Profile details and selected works, including photos, are editable in the admin. Saving
 changes commits them directly to `master` and starts a GitHub Pages build; the public site
 changes after that build succeeds. The editor does not yet include a visual site preview.
-Use JPG, PNG, or WebP images. Uploaded images and their original versions are stored in the
-repository and are publicly accessible.
+Use JPG, PNG, or WebP images. New images are resized in the browser to 2400 pixels wide,
+keeping their proportions, and converted to WebP before upload. This does not change the
+original on your device. The uploaded images are stored in the repository and publicly
+accessible. If processing fails, Decap warns that it will try uploading the original instead.
 
 Before making local edits after using the admin, run `git pull` in the portfolio folder.
 Resolve any conflicts before committing and pushing local changes.

@@ -21,7 +21,7 @@
             return;
           }
           const script = document.createElement("script");
-          script.src = "https://cdn.jsdelivr.net/npm/decap-cms@3.17.0/dist/decap-cms.js";
+          script.src = "https://cdn.jsdelivr.net/npm/decap-cms@3.19.0/dist/decap-cms.js";
           script.onload = () => document.getElementById("setup-status").remove();
           script.onerror = () => {
             document.getElementById("setup-status").textContent = "Could not load the administration application.";

@@ -7,6 +7,15 @@ site_url: https://larabraun.github.io
 media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
 
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 85
+  strip_metadata: true
+  width: 2400
+
 collections:
   - name: site
     label: Website content
