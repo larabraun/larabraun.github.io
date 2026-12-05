@@ -30,6 +30,7 @@ collections:
           - { name: role, label: Role, widget: string }
           - { name: location, label: Location, widget: string }
           - { name: tagline, label: Tagline, widget: text }
+          - { name: aboutHeading, label: About section headline, widget: string, required: false }
           - label: About paragraphs
             name: bio
             widget: list

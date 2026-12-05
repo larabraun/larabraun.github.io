@@ -1,0 +1,257 @@
+---
+import Sheep from "./Sheep.astro";
+---
+
+<div class="sheep-parade" aria-hidden="true">
+  {[0, 1, 2, 3, 4].map(() => (
+    <svg class="runner" viewBox="0 0 360 270" focusable="false">
+      <Sheep />
+    </svg>
+  ))}
+</div>
+
+<style>
+  @property --sheep-run-strength {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  .sheep-parade {
+    position: absolute;
+    inset: -50px 0 auto;
+    height: 50px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .runner {
+    position: absolute;
+    bottom: -3px;
+    left: -70px;
+    width: 64px;
+    height: 48px;
+    visibility: hidden;
+    --stride: 400ms;
+  }
+
+  .runner:nth-child(2) { left: -185px; --stride: 370ms; }
+  .runner:nth-child(3) { left: -215px; --stride: 430ms; }
+  .runner:nth-child(4) { left: -280px; --stride: 390ms; }
+  .runner:nth-child(5) { left: -330px; --stride: 420ms; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheep-parade.running .runner {
+      visibility: visible;
+      animation: sheep-cross 10.1s linear both;
+    }
+
+    .sheep-parade.running .runner:first-child {
+      animation-duration: 9.5s;
+    }
+
+    .sheep-parade.running .runner:nth-child(2) {
+      animation-duration: 9.58s;
+    }
+
+    .sheep-parade.running .runner:nth-child(3) {
+      animation-duration: 9.6s;
+    }
+
+    .sheep-parade.running .runner:nth-child(4) {
+      animation-name: sheep-cross-rear;
+      animation-duration: 10.13s;
+    }
+
+    .sheep-parade.running .runner:last-child {
+      animation: sheep-stop 15.11s linear both;
+    }
+
+    .sheep-parade.running :global([data-sheep]) {
+      animation: sheep-bounce var(--stride) ease-in-out infinite alternate;
+    }
+
+    .sheep-parade.resuming .runner:last-child :global([data-sheep]) {
+      animation: sheep-bounce var(--stride) ease-in-out infinite alternate,
+        sheep-resume 280ms ease-in-out both;
+    }
+
+    .sheep-parade.running :global(.sheep-leg) {
+      transform-origin: 0 0;
+      animation: sheep-leg-run var(--stride) ease-in-out var(--leg-delay) infinite alternate;
+    }
+
+    .sheep-parade.running :global(.sheep-knee) {
+      transform-origin: 0 0;
+      animation: sheep-knee-front var(--stride) ease-in-out var(--leg-delay) infinite alternate;
+    }
+
+    .sheep-parade.running :global([data-leg]:nth-child(1)) {
+      --leg-delay: 0ms;
+    }
+
+    .sheep-parade.running :global([data-leg]:nth-child(2)) {
+      --leg-delay: -110ms;
+    }
+
+    .sheep-parade.running :global([data-leg]:nth-child(3)) {
+      --leg-delay: -250ms;
+    }
+
+    .sheep-parade.running :global([data-leg]:nth-child(4)) {
+      --leg-delay: -370ms;
+    }
+
+    .sheep-parade.pausing .runner:last-child :global(.sheep-leg) {
+      animation: sheep-settle-rotation 350ms ease-in-out both;
+    }
+
+    .sheep-parade.pausing .runner:last-child :global(.sheep-knee) {
+      animation: sheep-settle-rotation 350ms ease-in-out both;
+    }
+
+    .sheep-parade.pausing .runner:last-child :global([data-sheep]) {
+      animation: sheep-settle-bounce 350ms ease-in-out both;
+    }
+
+    .sheep-parade.running .runner:last-child :global(.sheep-head) {
+      transform-origin: 0 0;
+      animation: sheep-look 15.11s ease-in-out both;
+    }
+
+    .sheep-parade.running .runner:last-child :global(.sheep-eyes) {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sheep-blink 15.11s ease-in-out both;
+    }
+  }
+
+  @keyframes sheep-cross {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 260px)); }
+  }
+
+  @keyframes sheep-cross-rear {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 340px)); }
+  }
+
+  @keyframes sheep-stop {
+    0% { transform: translateX(0); }
+    45.0916% {
+      transform: translateX(calc((100vw + 340px) * 0.63855));
+      animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1);
+    }
+    49.0624% {
+      transform: translateX(calc((100vw + 340px) * 2 / 3));
+    }
+    75.535% {
+      transform: translateX(calc((100vw + 340px) * 2 / 3));
+      animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333);
+    }
+    77.388% { transform: translateX(calc((100vw + 340px) * 0.679788)); }
+    100% { transform: translateX(calc(100vw + 340px)); }
+  }
+
+  @keyframes sheep-leg-run {
+    from { rotate: calc(-32deg * var(--sheep-run-strength)); }
+    to { rotate: calc(32deg * var(--sheep-run-strength)); }
+  }
+
+  @keyframes sheep-knee-front {
+    from { rotate: 0deg; }
+    to { rotate: calc(48deg * var(--sheep-run-strength)); }
+  }
+
+  @keyframes sheep-bounce {
+    from { translate: 0 0; }
+    to { translate: 0 calc(-20px * var(--sheep-run-strength)); }
+  }
+
+  @keyframes sheep-resume {
+    from { --sheep-run-strength: 0; }
+    to { --sheep-run-strength: 1; }
+  }
+
+  @keyframes sheep-settle-rotation {
+    from { rotate: var(--settle-rotation, 0deg); }
+    to { rotate: 0deg; }
+  }
+
+  @keyframes sheep-settle-bounce {
+    from { translate: var(--settle-translate, 0px 0px); }
+    to { translate: 0 0; }
+  }
+
+  @keyframes sheep-look {
+    0%, 45.67%, 77.10%, 100% { rotate: 0deg; }
+    51.62%, 71.48% { rotate: -24deg; }
+  }
+
+  @keyframes sheep-blink {
+    0%, 57.666%, 59.5191%, 61.3722%, 63.2252%, 100% { transform: scaleY(1); }
+    58.5925%, 62.2987% { transform: scaleY(0.08); }
+  }
+</style>
+
+<script>
+  const parade = document.querySelector<HTMLElement>(".sheep-parade");
+  const contact = parade?.parentElement;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  if (parade && contact && "IntersectionObserver" in window) {
+    let visible = false;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let startTimer: ReturnType<typeof setTimeout> | undefined;
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
+    let resumeTimer: ReturnType<typeof setTimeout> | undefined;
+    let runningTimer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => {
+      if (timer !== undefined) clearInterval(timer);
+      if (startTimer !== undefined) clearTimeout(startTimer);
+      if (pauseTimer !== undefined) clearTimeout(pauseTimer);
+      if (resumeTimer !== undefined) clearTimeout(resumeTimer);
+      if (runningTimer !== undefined) clearTimeout(runningTimer);
+      timer = undefined;
+      startTimer = undefined;
+      parade.classList.remove("running", "pausing", "resuming");
+    };
+    const startRun = () => {
+      if (!document.hidden) {
+        parade.classList.add("running");
+        pauseTimer = setTimeout(() => {
+          const sheep = parade.querySelector<SVGGElement>(".runner:last-child [data-sheep]");
+          if (sheep) {
+            sheep.style.setProperty("--settle-translate", getComputedStyle(sheep).translate);
+            sheep.querySelectorAll<SVGGElement>(".sheep-leg, .sheep-knee").forEach((part) => {
+              part.style.setProperty("--settle-rotation", getComputedStyle(part).rotate);
+            });
+          }
+          parade.classList.add("pausing");
+        }, 7413);
+        resumeTimer = setTimeout(() => {
+          parade.classList.replace("pausing", "resuming");
+          runningTimer = setTimeout(() => parade.classList.remove("resuming"), 280);
+        }, 11413);
+      }
+    };
+    const update = () => {
+      stop();
+      if (visible && motion.matches && !document.hidden) {
+        startTimer = setTimeout(() => {
+          startRun();
+          timer = setInterval(startRun, 30000);
+        }, 5000);
+      }
+    };
+    parade.addEventListener("animationend", (event) => {
+      if (event.target === parade.querySelector(".runner:last-child")) parade.classList.remove("running");
+    });
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      update();
+    }, { threshold: 0 });
+    observer.observe(contact);
+    motion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+  }
+</script>

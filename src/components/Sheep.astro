@@ -1,0 +1,61 @@
+---
+interface Props {
+  transform?: string;
+}
+
+const { transform } = Astro.props;
+const puffs = [[180, 70, 46], [128, 86, 42], [232, 86, 42], [96, 130, 40], [262, 128, 38], [140, 148, 46], [208, 150, 46], [176, 112, 52]];
+const legs = [
+  { x: 120, y: 180, sign: -1, delay: "[animation-delay:-0.4s]" },
+  { x: 154, y: 186, sign: -1, delay: "[animation-delay:-2.1s]" },
+  { x: 208, y: 186, sign: 1, delay: "[animation-delay:-1.3s]" },
+  { x: 242, y: 180, sign: 1, delay: "[animation-delay:-2.9s]" },
+];
+---
+
+<g data-sheep class="group/sheep" transform={transform}>
+  {legs.map((leg) => (
+    <g data-leg data-x={leg.x} data-y={leg.y} data-sign={leg.sign} transform={`translate(${leg.x} ${leg.y})`}>
+      <g class:list={["sheep-leg motion-safe:animate-[leg-sway_3.6s_ease-in-out_infinite]", leg.delay]}>
+        <rect x="-8" y="-10" width="16" height="42" rx="8" class="fill-wool-800" />
+        <g data-knee transform="translate(0 30)">
+          <g class:list={["sheep-knee", leg.sign > 0 ? "motion-safe:animate-[knee-front_3.6s_ease-in-out_infinite]" : "motion-safe:animate-[knee-hind_3.6s_ease-in-out_infinite]", leg.delay]}>
+            <rect x="-7" y="-6" width="14" height="38" rx="7" class="fill-wool-800" />
+          </g>
+        </g>
+      </g>
+    </g>
+  ))}
+  <g class="fill-wool-50 stroke-wool-600" stroke-width="10">
+    {puffs.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
+  </g>
+  <g class="fill-wool-50">
+    {puffs.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
+  </g>
+  <g class="fill-wool-600">
+    <path style="mask-image:linear-gradient(to bottom, black 35%, transparent)" d="M138.7 48.1 Q139.7 45 142.9 43.9 C149.6 50.1 152.5 58.2 153 66.8 L151 78 L147 67.2 C145.5 59.8 143.2 53.6 138.7 48.1 Z" />
+    <path style="mask-image:linear-gradient(to bottom, black 35%, transparent)" d="M217.1 43.9 Q220.3 45 221.3 48.1 C216.8 53.6 214.5 59.8 213 67.2 L209 78 L207 66.8 C207.5 58.2 210.4 50.1 217.1 43.9 Z" />
+    <path style="mask-image:linear-gradient(to right, black 35%, transparent)" d="M86.1 94.2 Q83.3 93.5 86.5 88.2 C96.8 89 104.8 93.5 112 99.8 L119 110 L108 104.2 C101.2 98.5 95.2 95 86.1 94.2 Z" />
+    <path style="mask-image:linear-gradient(to left, black 35%, transparent)" d="M273.4 88.8 Q276.5 91.5 273.8 94.8 C264.8 95 258.8 98.5 252 104.2 L241 110 L248 99.8 C255.2 93.5 263.2 89 273.4 88.8 Z" />
+    <path style="mask-image:linear-gradient(to right, black 35%, transparent)" d="M99.3 166.8 Q96.5 169.5 99.7 172.8 C110 172 118 167.5 125 161.2 L132 151 L121 156.8 C114 162.5 108 166 99.3 166.8 Z" />
+    <path style="mask-image:linear-gradient(to left, black 35%, transparent)" d="M251.4 161.6 Q254.5 164.5 251.8 167.6 C242 167 234 162.5 227 156.2 L220 146 L231 151.8 C238 157.5 244 161 251.4 161.6 Z" />
+    <path style="mask-image:linear-gradient(to top, black 35%, transparent)" d="M170.4 178.7 Q173 183 175.8 181.3 C179 175 181 168.5 181 162 L178 153 L175 162 C175 168 173 173.5 170.4 178.7 Z" />
+  </g>
+  <g transform="translate(262 136)">
+    <g class="sheep-head transition-[rotate] duration-300 ease-out motion-safe:group-data-[baa]/sheep:-rotate-20">
+      <g transform="translate(30 -4) rotate(14)">
+        <g class="fill-wool-800">
+          <ellipse cx="-30" cy="-26" rx="22" ry="10" transform="rotate(-30 -30 -26)" />
+          <ellipse cx="34" cy="-22" rx="22" ry="10" transform="rotate(30 34 -22)" />
+          <ellipse cx="2" cy="10" rx="36" ry="46" />
+        </g>
+        <g class="sheep-eyes fill-wool-50">
+          <circle cx="-12" cy="0" r="6" />
+          <circle cx="16" cy="0" r="6" />
+        </g>
+        <ellipse cx="2" cy="38" rx="9" ry="7" class="fill-bark-300 opacity-0 transition-opacity duration-200 group-data-[baa]/sheep:opacity-100" />
+        <circle cx="0" cy="-42" r="18" class="fill-wool-50 stroke-wool-600" stroke-width="5" />
+      </g>
+    </g>
+  </g>
+</g>

@@ -8,6 +8,7 @@ import Search from "../components/Search.astro";
 import Exhibitions from "../components/Exhibitions.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Footer from "../components/Footer.astro";
+import SheepParade from "../components/SheepParade.astro";
 import { Image } from "astro:assets";
 import { profile, projects } from "../data/site";
 ---
@@ -38,24 +39,32 @@ import { profile, projects } from "../data/site";
     <Exhibitions />
 
     <section id="about" aria-labelledby="about-heading" class="scroll-mt-16 py-16 sm:py-24">
-      <div class="mx-auto max-w-xl px-5">
-        <Image
-          src={profile.portrait}
-          alt={profile.portraitAlt}
-          width={576}
-          height={720}
-          widths={[400, 576, 1080]}
-          sizes="(min-width: 640px) 536px, 100vw"
-          loading="lazy"
-          decoding="async"
-          class="reveal h-auto w-full"
-        />
-        <h2 id="about-heading" class="mt-8 text-3xl font-bold tracking-wide uppercase">About me</h2>
-        {profile.bio.map((paragraph) => <p class="mt-4 text-lg text-wool-700 dark:text-wool-300">{paragraph}</p>)}
+      <div class="mx-auto max-w-xl px-5 lg:grid lg:max-w-[100rem] lg:grid-cols-[minmax(0,268px)_minmax(0,1fr)] lg:gap-16 lg:px-12">
+        <div class="about-portrait">
+          <Image
+            src={profile.portrait}
+            alt={profile.portraitAlt}
+            width={576}
+            height={720}
+            widths={[300, 536, 800, 1080]}
+            sizes="(min-width: 1024px) 268px, (min-width: 640px) 536px, calc(100vw - 40px)"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full"
+          />
+          <h2 id="about-heading" class="about-label mt-8 text-3xl font-bold tracking-wide uppercase">About me</h2>
+        </div>
+        <div class="about-copy mt-6 lg:mt-0">
+          {profile.aboutHeading && <p class="about-headline">{profile.aboutHeading}</p>}
+          <div class="about-paragraphs mt-8 grid content-start gap-x-12 gap-y-4 lg:grid-cols-2">
+            {profile.bio.map((paragraph) => <p class="text-lg text-wool-700 dark:text-wool-300">{paragraph}</p>)}
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-heading" class="scroll-mt-16 bg-wool-200 py-16 text-wool-900 dark:bg-wool-900 dark:text-wool-100 sm:py-24">
+    <section id="contact" aria-labelledby="contact-heading" class="relative scroll-mt-16 bg-wool-200 py-16 text-wool-900 dark:bg-wool-900 dark:text-wool-100 sm:py-24">
+      <SheepParade />
       <div class="mx-auto max-w-5xl px-5 text-center">
         <h2 id="contact-heading" class="sr-only">Contact</h2>
         <p class="font-script text-5xl sm:text-6xl">{profile.name}</p>
@@ -100,3 +109,118 @@ import { profile, projects } from "../data/site";
     }
   </script>
 </BaseLayout>
+
+<style>
+  .about-headline {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 3vw, 2.7rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 1024px) {
+    .about-label {
+      margin-top: 20px;
+      border-top: 1px solid #a99a88;
+      padding-top: 19px;
+      font-size: 16px;
+      letter-spacing: 0.2em;
+    }
+    .about-paragraphs p {
+      border-top: 1px solid #bdb1a3;
+      padding-top: 22px;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    #about[data-reveal-ready] .about-portrait,
+    #about[data-reveal-ready] .about-headline,
+    #about[data-reveal-ready] .about-paragraphs {
+      opacity: 0;
+    }
+
+    #about[data-reveal-ready] .about-portrait {
+      transform: translateY(-12px);
+    }
+
+    #about[data-reveal-ready] .about-paragraphs {
+      transform: translateY(-10px);
+    }
+
+    #about[data-reveal-ready][data-revealed] .about-portrait,
+    #about[data-reveal-ready][data-revealed] .about-headline,
+    #about[data-reveal-ready][data-revealed] .about-paragraphs {
+      opacity: 1;
+      transform: none;
+      transition: opacity 1400ms ease-in-out, transform 1400ms ease-in-out;
+    }
+
+    #about[data-reveal-ready][data-revealed] .about-paragraphs {
+      transition-delay: 350ms;
+    }
+
+    @supports (animation-timeline: view()) {
+      #about {
+        view-timeline-name: --about-entry;
+        view-timeline-axis: block;
+      }
+
+      #about[data-reveal-ready] .about-portrait,
+      #about[data-reveal-ready] .about-headline,
+      #about[data-reveal-ready] .about-paragraphs {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        animation: about-scroll-down linear both;
+        animation-timeline: --about-entry;
+        animation-range: entry 0% entry 100%;
+      }
+
+      #about[data-reveal-ready] .about-headline {
+        animation-name: about-scroll-fade;
+      }
+
+      #about[data-reveal-ready] .about-paragraphs {
+        animation-range: entry 20% entry 100%;
+      }
+    }
+  }
+
+  @keyframes about-scroll-down {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes about-scroll-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+
+<script>
+  const about = document.querySelector<HTMLElement>("#about");
+  if (about && "IntersectionObserver" in window) {
+    const motion = matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        about.dataset.revealed = "";
+      } else {
+        delete about.dataset.revealed;
+      }
+    }, { threshold: 0 });
+    const update = () => {
+      observer.disconnect();
+      delete about.dataset.revealed;
+      if (motion.matches) {
+        about.dataset.revealReady = "";
+        observer.observe(about);
+      } else {
+        delete about.dataset.revealReady;
+      }
+    };
+    motion.addEventListener("change", update);
+    update();
+  }
+</script>
