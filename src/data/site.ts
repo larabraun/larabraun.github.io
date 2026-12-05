@@ -2,7 +2,10 @@ import type { ImageMetadata } from "astro";
 import profileContent from "./profile.json";
 import projectContent from "./projects.json";
 
-const assets = import.meta.glob<{ default: ImageMetadata }>("../assets/**/*.{png,jpg,jpeg,webp}", { eager: true });
+const assets = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/**/*.{[pP][nN][gG],[jJ][pP][gG],[jJ][pP][eE][gG],[wW][eE][bB][pP]}",
+  { eager: true },
+);
 
 const image = (path: string): ImageMetadata => {
   const assetPath = path.replace(/^\/src\/assets\//, "../assets/");

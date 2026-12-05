@@ -29,7 +29,7 @@ collections:
             label: Portrait
             widget: image
             choose_url: false
-            pattern: ['^/src/assets/(projects/.*\.(jpg|jpeg|png|webp)|uploads/.*\.(jpg|jpeg|png|webp)|portrait\.png)$', 'Select a JPG, PNG or WebP image from this site.']
+            pattern: ['\.[jJ][pP][eE]?[gG]$|\.[pP][nN][gG]$|\.[wW][eE][bB][pP]$', 'Select a JPG, JPEG, PNG or WebP image.']
           - { name: portraitAlt, label: Portrait description, widget: string }
           - { name: email, label: Email, widget: string }
           - label: Instagram
@@ -54,7 +54,7 @@ collections:
                 label: Main image
                 widget: image
                 choose_url: false
-                pattern: ['^/src/assets/(projects/.*\.(jpg|jpeg|png|webp)|uploads/.*\.(jpg|jpeg|png|webp)|portrait\.png)$', 'Select a JPG, PNG or WebP image from this site.']
+                pattern: ['\.[jJ][pP][eE]?[gG]$|\.[pP][nN][gG]$|\.[wW][eE][bB][pP]$', 'Select a JPG, JPEG, PNG or WebP image.']
               - { name: alt, label: Main image description, widget: string }
               - name: gallery
                 label: Additional images
@@ -65,7 +65,7 @@ collections:
                     label: Image
                     widget: image
                     choose_url: false
-                    pattern: ['^/src/assets/(projects/.*\.(jpg|jpeg|png|webp)|uploads/.*\.(jpg|jpeg|png|webp)|portrait\.png)$', 'Select a JPG, PNG or WebP image from this site.']
+                    pattern: ['\.[jJ][pP][eE]?[gG]$|\.[pP][nN][gG]$|\.[wW][eE][bB][pP]$', 'Select a JPG, JPEG, PNG or WebP image.']
                   - { name: alt, label: Image description, widget: string }
               - name: details
                 label: Details
