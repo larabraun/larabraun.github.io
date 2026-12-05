@@ -24,11 +24,11 @@
     {
       "title": "nära Grannar",
       "summary": "A spatial light object in wool and clay. The wool floats and only comes alive with light; the clay carries and positions the light source. Each material depends on the other. The wool comes from endangered Swedish landrace sheep: Värmland, Hälsinge and Gestrike.",
-      "image": "/src/assets/projects/nara-grannar.jpg",
+      "image": "/src/assets/uploads/hela.webp",
       "gallery": [
         {
-          "image": "/src/assets/projects/nara-grannar-2.jpg",
-          "alt": "Ink sketch of nära Grannar: a loose wool form floating above a tall clay base that holds the light"
+          "image": "/src/assets/uploads/detaljbild.webp",
+          "alt": "A loose wool form floating above a tall clay base that holds the light"
         }
       ],
       "details": [
