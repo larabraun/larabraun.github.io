@@ -25,7 +25,9 @@ editor account, which can be used on multiple devices.
 
 Profile details and selected works, including photos, are editable in the admin. Saving
 changes commits them directly to `master` and starts a GitHub Pages build; the public site
-changes after that build succeeds. The editor does not yet include a visual site preview.
+changes after that build succeeds. In Selected works, drag the handle beside a collapsed
+project to change its order. The preview shows unsaved changes to this section; it is an
+approximation of the site, not a fully interactive copy.
 Use JPG, PNG, or WebP images. New images are resized in the browser to 2800 pixels wide,
 keeping their proportions, and converted to WebP at quality 90 before upload. This does not change the
 original on your device. The uploaded images are stored in the repository and publicly

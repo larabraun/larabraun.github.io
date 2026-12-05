@@ -1,0 +1,27 @@
+@font-face {
+  font-family: Sacramento;
+  src: url("/admin/sacramento.woff2") format("woff2");
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #211f1c; }
+.preview-header { min-height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1.25rem; background: #faf8f4; }
+.site-name { font: 2rem Sacramento, cursive; }
+.preview-label { color: #6e6663; font-size: .75rem; }
+.works { padding: 4rem 1.25rem; background: #f3efe7; }
+.works h1 { margin: 0; font-size: 1.875rem; line-height: 1.2; text-transform: uppercase; letter-spacing: .025em; }
+.intro { margin: .5rem 0 0; color: #6e6663; }
+.projects { display: grid; gap: 3rem 1.5rem; margin-top: 2.5rem; }
+.project img { display: block; width: 100%; height: auto; }
+.image-placeholder { display: grid; place-items: center; min-height: 12rem; color: #6e6663; background: #e7e1d6; }
+.project-text { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; margin-top: .75rem; }
+.project h3 { margin: 0; font-size: .875rem; font-weight: 600; letter-spacing: .025em; text-transform: uppercase; }
+.project dl { margin: .375rem 0 0; color: #6e6663; font-size: .75rem; }
+.project dd { margin: 0 0 .125rem; }
+.project p { margin: 0; color: #6e6663; font-size: .875rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (min-width: 768px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-wide { grid-column: span 2; }
+}

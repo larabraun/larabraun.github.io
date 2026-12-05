@@ -16,6 +16,7 @@ export default function adminMedia() {
           cp(path.join(assets, "projects"), path.join(output, "projects"), { recursive: true }),
           cp(path.join(assets, "uploads"), path.join(output, "uploads"), { recursive: true }),
           cp(path.join(assets, "portrait.png"), path.join(output, "portrait.png")),
+          cp(path.join(assets, "fonts", "sacramento.woff2"), path.join(fileURLToPath(dir), "admin", "sacramento.woff2")),
         ]);
       },
     },

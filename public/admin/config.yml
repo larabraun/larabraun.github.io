@@ -50,11 +50,15 @@ collections:
       - name: projects
         label: Selected works
         file: src/data/projects.json
+        editor:
+          preview: true
         fields:
           - name: projects
             label: Projects
             label_singular: Project
             widget: list
+            collapsed: true
+            hint: Drag the handle beside a project to change its order. Open a project to edit it; publish to update the website.
             summary: "{{fields.title}}"
             fields:
               - { name: title, label: Title, widget: string }
