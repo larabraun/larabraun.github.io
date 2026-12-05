@@ -1,17 +1,17 @@
 {
-  "name": "Lara Braun",
-  "role": "Wool Artist & Designer",
-  "location": "Stockholm, Sweden",
-  "tagline": "Handmade wool lamps and original works, felted and woven in Sweden.",
   "bio": [
     "text here",
     "more text"
   ],
-  "portrait": "/src/assets/portrait.png",
+  "name": "Lara Braun",
   "portraitAlt": "Portrait of Lara Braun",
-  "email": "larabr01@hotmail.com",
+  "tagline": "Handmade wool lamps and original works, felted and woven in Sweden.",
   "instagram": {
     "handle": "lara.a.braun",
     "href": "https://www.instagram.com/lara.a.braun/"
-  }
+  },
+  "location": "Stockholm, Sweden",
+  "role": "Wool Artist & Designer",
+  "portrait": "/src/assets/uploads/dsc02226.jpeg",
+  "email": "larabr01@hotmail.com"
 }
