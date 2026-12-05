@@ -12,9 +12,9 @@ media_processing:
   format:
     enabled: true
     default: webp
-  quality: 85
+  quality: 90
   strip_metadata: true
-  width: 2400
+  width: 2800
 
 collections:
   - name: site

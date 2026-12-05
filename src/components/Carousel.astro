@@ -20,9 +20,10 @@ interface Props {
   zoom?: boolean;
   /** The first picture is the main thing on the page: load it straight away. */
   priority?: boolean;
+  quality?: number;
 }
 
-const { slides, label, width, height, widths, sizes, zoom = false, priority = false } = Astro.props;
+const { slides, label, width, height, widths, sizes, zoom = false, priority = false, quality } = Astro.props;
 const multiple = slides.length > 1;
 const lightboxId = zoom ? `lightbox-${Math.random().toString(36).slice(2, 8)}` : undefined;
 const arrow =
@@ -54,6 +55,7 @@ const trackClass =
             height={height}
             widths={widths}
             sizes={sizes}
+            quality={quality}
             loading={priority && i === 0 ? "eager" : "lazy"}
             fetchpriority={priority && i === 0 ? "high" : undefined}
             decoding="async"
