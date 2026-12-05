@@ -48,28 +48,6 @@
       "alt": "Black and white studio photo: a large pale wool form hangs from the ceiling while a person walks past"
     },
     {
-      "title": "Good Wool Collective",
-      "summary": "Several of my Swedish wool lamps shown at Bergstrand Consultancy during a Good Wool Collective event in Stockholm, in a room of fashion and interior brands gathered to talk about the future of wool beyond fashion and textiles.",
-      "image": "/src/assets/projects/good-wool-collective.jpg",
-      "gallery": [
-        {
-          "image": "/src/assets/projects/good-wool-collective-2.jpg",
-          "alt": "A glowing wool lamp on a windowsill next to folded dark wool blankets"
-        }
-      ],
-      "details": [
-        {
-          "label": "Date",
-          "value": "February 2026"
-        },
-        {
-          "label": "Place",
-          "value": "Bergstrand Consultancy, Stockholm"
-        }
-      ],
-      "alt": "Event room with clothes on rails and a long table where several glowing wool lamps stand"
-    },
-    {
       "title": "Skymning ceiling lamp",
       "summary": "Twilight's own shifts in wool. A ceiling lamp in a blend of dark Hälsinge and light Gestrike landrace wool.",
       "image": "/src/assets/projects/skymning-ceiling.jpg",
@@ -124,22 +102,6 @@
         }
       ],
       "alt": "A dark, rugged wool table lamp glowing softly from within on a shelf"
-    },
-    {
-      "title": "Skymning and Värme",
-      "summary": "Where twilight meets warmth: the two series side by side as table lamps, shown at the Konstfack Christmas market.",
-      "image": "/src/assets/projects/skymning-varme.jpg",
-      "details": [
-        {
-          "label": "Date",
-          "value": "November 2025"
-        },
-        {
-          "label": "Type",
-          "value": "Table lamps"
-        }
-      ],
-      "alt": "Two wool table lamps on a shelf, one dark and one glowing amber"
     },
     {
       "title": "Värme",
