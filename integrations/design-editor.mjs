@@ -13,7 +13,7 @@ const BALL_FILES = new Set(["cord-ball.png", "cord-ball-dark.png"]);
 
 // Where page text can be edited: data files, components and pages.
 const TEXT_DIRS = ["src/data", "src/components", "src/pages"];
-const TEXT_EXT = new Set([".ts", ".astro"]);
+const TEXT_EXT = new Set([".ts", ".astro", ".json"]);
 const QUOTES = new Set(['"', "'", "`"]);
 
 /**

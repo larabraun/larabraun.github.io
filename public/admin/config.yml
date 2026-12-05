@@ -1,0 +1,76 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 81af5d54-69d8-4277-8b7c-23b0988b2d44
+  branch: master
+
+site_url: https://larabraun.github.io
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+collections:
+  - name: site
+    label: Website content
+    editor:
+      preview: false
+    files:
+      - name: profile
+        label: Profile and contact
+        file: src/data/profile.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: role, label: Role, widget: string }
+          - { name: location, label: Location, widget: string }
+          - { name: tagline, label: Tagline, widget: text }
+          - label: About paragraphs
+            name: bio
+            widget: list
+            field: { label: Paragraph, name: paragraph, widget: text }
+          - name: portrait
+            label: Portrait
+            widget: image
+            choose_url: false
+            pattern: ['^/src/assets/(projects/.*\.(jpg|jpeg|png|webp)|uploads/.*\.(jpg|jpeg|png|webp)|portrait\.png)$', 'Select a JPG, PNG or WebP image from this site.']
+          - { name: portraitAlt, label: Portrait description, widget: string }
+          - { name: email, label: Email, widget: string }
+          - label: Instagram
+            name: instagram
+            widget: object
+            fields:
+              - { name: handle, label: Username without @, widget: string }
+              - { name: href, label: Profile link, widget: string }
+      - name: projects
+        label: Selected works
+        file: src/data/projects.json
+        fields:
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: summary, label: Description, widget: text }
+              - name: image
+                label: Main image
+                widget: image
+                choose_url: false
+                pattern: ['^/src/assets/(projects/.*\.(jpg|jpeg|png|webp)|uploads/.*\.(jpg|jpeg|png|webp)|portrait\.png)$', 'Select a JPG, PNG or WebP image from this site.']
+              - { name: alt, label: Main image description, widget: string }
+              - name: gallery
+                label: Additional images
+                widget: list
+                required: false
+                fields:
+                  - name: image
+                    label: Image
+                    widget: image
+                    choose_url: false
+                    pattern: ['^/src/assets/(projects/.*\.(jpg|jpeg|png|webp)|uploads/.*\.(jpg|jpeg|png|webp)|portrait\.png)$', 'Select a JPG, PNG or WebP image from this site.']
+                  - { name: alt, label: Image description, widget: string }
+              - name: details
+                label: Details
+                widget: list
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: value, label: Value, widget: string }
+              - { name: href, label: Link, widget: string, required: false }

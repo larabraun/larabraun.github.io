@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Website administration</title>
+  </head>
+  <body>
+    <p id="setup-status" role="status">Loading administration...</p>
+    <script>
+      fetch("./config.yml")
+        .then((response) => {
+          if (!response.ok) throw new Error("Could not load the admin configuration.");
+          return response.text();
+        })
+        .then((config) => {
+          if (config.includes("REPLACE_WITH_TURBO_SITE_ID")) {
+            document.getElementById("setup-status").textContent =
+              "Administration is not configured yet. Follow the instructions in ADMIN-SETUP.md.";
+            return;
+          }
+          const script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/decap-cms@3.17.0/dist/decap-cms.js";
+          script.onload = () => document.getElementById("setup-status").remove();
+          script.onerror = () => {
+            document.getElementById("setup-status").textContent = "Could not load the administration application.";
+          };
+          document.body.appendChild(script);
+        })
+        .catch((error) => {
+          console.error(error);
+          document.getElementById("setup-status").textContent = "Could not load the admin configuration.";
+        });
+    </script>
+  </body>
+</html>
