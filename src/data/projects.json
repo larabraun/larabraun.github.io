@@ -3,13 +3,8 @@
     {
       "title": "Tamed Wool",
       "summary": "My degree project at Konstfack, and the ROSLAGEN collection. How can Swedish wool take more space in the lighting industry? I shaped wool at a large scale without blending it with polyester-based binders, taming it until the material could start to carry itself.",
-      "image": "/src/assets/projects/tamed-wool.jpg",
-      "gallery": [
-        {
-          "image": "/src/assets/projects/tamed-wool-2.jpg",
-          "alt": "Close-up of the wall lamp: amber light glowing through layers of wool"
-        }
-      ],
+      "image": "/src/assets/uploads/dsc05245.webp",
+      "gallery": [],
       "details": [
         {
           "label": "Date",
@@ -24,7 +19,7 @@
           "value": "Konstfack Spring Exhibition"
         }
       ],
-      "alt": "Round wall lamp: a glowing disc of pale wool set in a dark circular backplate on a dark wall"
+      "alt": "A glowing disc of pale wool."
     },
     {
       "title": "nära Grannar",
