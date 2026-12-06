@@ -1,7 +1,7 @@
 ---
 // Hand-sketched wool lamps standing in a U around the pull cord. Each lamp is its own pair of images, unlit and
-// lit: on load they rise (pendants drop) and fade in one after another, and in dark mode (when the cord is pulled) the lit image
-// flickers on over the unlit one. The visible lit images are prepared before the first pull.
+// lit: on load they rise (pendants drop) and fade in one after another, and in dark mode (when the cord is pulled)
+// the lit layer fades in over the unlit artwork. The visible lit images are prepared before the first pull.
 // Phones and tablets get a tight U; desktops a row spanning the page.
 // Regenerate the lamps with: node scripts/hero-lamps.mjs
 import type { ImageMetadata } from "astro";
@@ -23,16 +23,18 @@ const sets = [
   {
     sets.map(({ drawing, class: cls }) => (
       <div class:list={["lamps relative mx-auto w-full translate-y-[calc(5.106%-0.25rem)]", cls]} style={`aspect-ratio:${drawing.width}/${drawing.height}`}>
-        {drawing.lamps.map((lamp) => {
-          const off = image(lamp.name);
-          const on = image(`${lamp.name}-on`);
-          return (
-            <div class:list={["lamp absolute", lamp.drop && "lamp-drop"]} style={`left:${lamp.left}%;top:${lamp.top}%;width:${lamp.width}%;--i:${lamp.order}`}>
-              <Image src={off} alt="" width={off.width} height={off.height} loading="lazy" decoding="async" class="block h-auto w-full" />
-              <Image src={on} alt="" width={on.width} height={on.height} loading="lazy" decoding="async" class="lit absolute inset-0 h-auto w-full" />
-            </div>
-          );
-        })}
+        {[false, true].map((lit) => (
+          <div class:list={["lamp-layer absolute inset-0", lit && "lit-layer"]}>
+            {drawing.lamps.map((lamp) => {
+              const art = image(`${lamp.name}${lit ? "-on" : ""}`);
+              return (
+                <div class:list={["lamp absolute", lamp.drop && "lamp-drop"]} style={`left:${lamp.left}%;top:${lamp.top}%;width:${lamp.width}%;--i:${lamp.order}`}>
+                  <Image src={art} alt="" width={art.width} height={art.height} loading="lazy" decoding="async" class:list={["block h-auto w-full", lit && "lit"]} />
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </div>
     ))
   }
@@ -82,38 +84,20 @@ const sets = [
     }
   }
 
-  /* The lamps flicker together, avoiding a long stagger of overlapping animations. */
-  .lamps .lit {
+  /* Fade the entire prepared lit scene as one layer rather than animating each lamp. */
+  .lamps .lit-layer {
     opacity: 0;
-    transition: opacity 0.35s ease-out;
+    transition: opacity 0.45s ease-out;
   }
-  .dark .lamps .lit {
+  .dark .lamps .lit-layer {
     opacity: 1;
-    animation: lamp-on 0.9s ease-out both;
-  }
-  @keyframes lamp-on {
-    0% {
-      opacity: 0;
-    }
-    18% {
-      opacity: 0.75;
-    }
-    26% {
-      opacity: 0.2;
-    }
-    40% {
-      opacity: 0.9;
-    }
-    100% {
-      opacity: 1;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .lamps .lamp,
-    .dark .lamps .lit {
+    .lamps .lamp {
       animation: none;
     }
+    .lamps .lit-layer { transition: none; }
   }
 </style>
 
