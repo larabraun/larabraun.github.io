@@ -43,28 +43,24 @@ import Sheep from "./Sheep.astro";
   @media (prefers-reduced-motion: no-preference) {
     .sheep-parade.running .runner {
       visibility: visible;
-      animation: sheep-cross 10.1s linear both;
+      animation: sheep-cross calc(10.1s * var(--cross-scale, 1)) linear both;
     }
 
     .sheep-parade.running .runner:first-child {
-      animation-duration: 9.5s;
+      animation-duration: calc(9.5s * var(--cross-scale, 1));
     }
 
     .sheep-parade.running .runner:nth-child(2) {
-      animation-duration: 9.58s;
+      animation-duration: calc(9.58s * var(--cross-scale, 1));
     }
 
     .sheep-parade.running .runner:nth-child(3) {
-      animation-duration: 9.6s;
+      animation-duration: calc(9.6s * var(--cross-scale, 1));
     }
 
     .sheep-parade.running .runner:nth-child(4) {
       animation-name: sheep-cross-rear;
-      animation-duration: 10.13s;
-    }
-
-    .sheep-parade.running .runner:last-child {
-      animation: sheep-stop 15.11s linear both;
+      animation-duration: calc(10.13s * var(--rear-scale, 1));
     }
 
     .sheep-parade.running :global([data-sheep]) {
@@ -116,13 +112,11 @@ import Sheep from "./Sheep.astro";
 
     .sheep-parade.running .runner:last-child :global(.sheep-head) {
       transform-origin: 0 0;
-      animation: sheep-look 15.11s ease-in-out both;
     }
 
     .sheep-parade.running .runner:last-child :global(.sheep-eyes) {
       transform-box: fill-box;
       transform-origin: center;
-      animation: sheep-blink 15.11s ease-in-out both;
     }
   }
 
@@ -133,23 +127,6 @@ import Sheep from "./Sheep.astro";
 
   @keyframes sheep-cross-rear {
     0% { transform: translateX(0); }
-    100% { transform: translateX(calc(100vw + 340px)); }
-  }
-
-  @keyframes sheep-stop {
-    0% { transform: translateX(0); }
-    45.0916% {
-      transform: translateX(calc((100vw + 340px) * 0.63855));
-      animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1);
-    }
-    49.0624% {
-      transform: translateX(calc((100vw + 340px) * 2 / 3));
-    }
-    75.535% {
-      transform: translateX(calc((100vw + 340px) * 2 / 3));
-      animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333);
-    }
-    77.388% { transform: translateX(calc((100vw + 340px) * 0.679788)); }
     100% { transform: translateX(calc(100vw + 340px)); }
   }
 
@@ -183,15 +160,6 @@ import Sheep from "./Sheep.astro";
     to { translate: 0 0; }
   }
 
-  @keyframes sheep-look {
-    0%, 45.67%, 77.10%, 100% { rotate: 0deg; }
-    51.62%, 71.48% { rotate: -24deg; }
-  }
-
-  @keyframes sheep-blink {
-    0%, 57.666%, 59.5191%, 61.3722%, 63.2252%, 100% { transform: scaleY(1); }
-    58.5925%, 62.2987% { transform: scaleY(0.08); }
-  }
 </style>
 
 <script>
@@ -205,6 +173,7 @@ import Sheep from "./Sheep.astro";
     let pauseTimer: ReturnType<typeof setTimeout> | undefined;
     let resumeTimer: ReturnType<typeof setTimeout> | undefined;
     let runningTimer: ReturnType<typeof setTimeout> | undefined;
+    let animations: Animation[] = [];
     const stop = () => {
       if (timer !== undefined) clearInterval(timer);
       if (startTimer !== undefined) clearTimeout(startTimer);
@@ -214,10 +183,55 @@ import Sheep from "./Sheep.astro";
       timer = undefined;
       startTimer = undefined;
       parade.classList.remove("running", "pausing", "resuming");
+      animations.forEach((animation) => animation.cancel());
+      animations = [];
     };
     const startRun = () => {
       if (!document.hidden) {
+        const mobile = window.innerWidth < 768;
+        const crossScale = mobile ? (window.innerWidth + 260) / (1440 + 260) : 1;
+        const rearScale = mobile ? (window.innerWidth + 340) / (1440 + 340) : 1;
+        const pauseAt = 6813 * rearScale + 600;
+        const resumeAt = pauseAt + 4000;
+        const duration = resumeAt + 280 + 3417 * rearScale;
+        const offset = (time: number) => time / duration;
+        parade.style.setProperty("--cross-scale", String(crossScale));
+        parade.style.setProperty("--rear-scale", String(rearScale));
         parade.classList.add("running");
+        const last = parade.querySelector<SVGElement>(".runner:last-child");
+        const head = last?.querySelector<SVGElement>(".sheep-head");
+        const eyes = last?.querySelector<SVGElement>(".sheep-eyes");
+        if (last && head && eyes) {
+          animations = [
+            last.animate([
+              { transform: "translateX(0)", offset: 0 },
+              { transform: "translateX(calc((100vw + 340px) * 0.63855))", offset: offset(pauseAt - 600), easing: "cubic-bezier(.333, .667, .667, 1)" },
+              { transform: "translateX(calc((100vw + 340px) * 2 / 3))", offset: offset(pauseAt) },
+              { transform: "translateX(calc((100vw + 340px) * 2 / 3))", offset: offset(resumeAt), easing: "cubic-bezier(.333, 0, .667, .333)" },
+              { transform: "translateX(calc((100vw + 340px) * 0.679788))", offset: offset(resumeAt + 280) },
+              { transform: "translateX(calc(100vw + 340px))", offset: 1 },
+            ], { duration, fill: "both" }),
+            head.animate([
+              { rotate: "0deg", offset: 0 },
+              { rotate: "0deg", offset: offset(pauseAt - 513), easing: "ease-in-out" },
+              { rotate: "-24deg", offset: offset(pauseAt + 387) },
+              { rotate: "-24deg", offset: offset(resumeAt - 613), easing: "ease-in-out" },
+              { rotate: "0deg", offset: offset(resumeAt + 237) },
+              { rotate: "0deg", offset: 1 },
+            ], { duration, fill: "both" }),
+            eyes.animate([
+              { transform: "scaleY(1)", offset: 0 },
+              { transform: "scaleY(1)", offset: offset(pauseAt + 1300) },
+              { transform: "scaleY(.08)", offset: offset(pauseAt + 1440) },
+              { transform: "scaleY(1)", offset: offset(pauseAt + 1580) },
+              { transform: "scaleY(1)", offset: offset(pauseAt + 1860) },
+              { transform: "scaleY(.08)", offset: offset(pauseAt + 2000) },
+              { transform: "scaleY(1)", offset: offset(pauseAt + 2140) },
+              { transform: "scaleY(1)", offset: 1 },
+            ], { duration, fill: "both", easing: "ease-in-out" }),
+          ];
+          animations[0].onfinish = () => parade.classList.remove("running");
+        }
         pauseTimer = setTimeout(() => {
           const sheep = parade.querySelector<SVGGElement>(".runner:last-child [data-sheep]");
           if (sheep) {
@@ -227,11 +241,11 @@ import Sheep from "./Sheep.astro";
             });
           }
           parade.classList.add("pausing");
-        }, 7413);
+        }, pauseAt);
         resumeTimer = setTimeout(() => {
           parade.classList.replace("pausing", "resuming");
           runningTimer = setTimeout(() => parade.classList.remove("resuming"), 280);
-        }, 11413);
+        }, resumeAt);
       }
     };
     const update = () => {
@@ -243,9 +257,6 @@ import Sheep from "./Sheep.astro";
         }, 5000);
       }
     };
-    parade.addEventListener("animationend", (event) => {
-      if (event.target === parade.querySelector(".runner:last-child")) parade.classList.remove("running");
-    });
     const observer = new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
       update();
